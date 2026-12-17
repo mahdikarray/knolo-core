@@ -93,3 +93,12 @@ export function produceKarFromCrewai(task: CrewaiTaskResult): ProduceKarResult {
     };
   }
 }
+
+/**
+ * Smoke test: produce a KAR from a CrewAI task and verify the receipt
+ */
+export async function produceKarSmokeTest(task: CrewaiTaskResult): Promise<{ kar: any; receiptVerify: any }> {
+  const kar = await createKarSession({ name: task.output.substring(0, 30) }, []);
+  const receiptVerify = await verifyKnoloReceiptBundleV1(kar.receiptBundle);
+  return { kar, receiptVerify };
+}
