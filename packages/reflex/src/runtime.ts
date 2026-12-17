@@ -474,6 +474,8 @@ export function selectReflexContextV1(
   if (disposition === 'budget_exceeded') {
     receipt.selectedBundleId = null;
     selectedBundleId = null;
+    // Invariant: receipt.selectedBundleId must be null when disposition is budget_exceeded
+    assert(receipt.selectedBundleId === null, 'receipt.selectedBundleId should be null when budget_exceeded');
   }
   if (disposition === 'ready') {
     return {
